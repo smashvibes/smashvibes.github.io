@@ -12,6 +12,7 @@ import {
   albumHref,
   GALLERY_HREF,
 } from '../data/tournament';
+import { events, eventHref, eventsPage, EVENTS_HREF } from '../data/events';
 
 /**
  * /llms.txt — a plain-text summary of the site for AI assistants and crawlers
@@ -31,7 +32,8 @@ export const GET: APIRoute = ({ site: base }) => {
     `> ${site.description}`,
     '',
     `${site.name} is a social badminton community in Singapore that runs weekly pay-per-game ` +
-      `sessions for all levels, and co-organises the annual ${tournament.name} tournament. ` +
+      `sessions for all levels, hosts company and private badminton events, and co-organises ` +
+      `the annual ${tournament.name} tournament. ` +
       `Website: ${site.url}`,
     '',
     '## Pages',
@@ -42,6 +44,10 @@ export const GET: APIRoute = ({ site: base }) => {
     `- [${tournament.name} photo gallery](${abs(GALLERY_HREF)}): ${gallery.note}`,
     ...gallery.albums.map(
       (a) => `  - [${a.title}](${abs(albumHref(a.slug))}): ${a.description} ${a.photos.length} photos.`,
+    ),
+    `- [Events](${abs(EVENTS_HREF)}): ${eventsPage.lede}`,
+    ...events.map(
+      (e) => `  - [${e.title}](${abs(eventHref(e.slug))}): ${e.dateLabel}, ${e.venue}. ${e.summary} ${e.photos.length} photos.`,
     ),
     '',
     '## Weekly games',

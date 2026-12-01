@@ -1,0 +1,165 @@
+/* Events — the /events/ list and the one-page event recaps.
+ *
+ * `sv-ev-` prefixed and composed from the design-system tokens, like site.css. Astro
+ * bundles CSS per page, so this only reaches the pages under /events/. The photo tiles
+ * are `.sv-gl-item` links (styles/gallery.css) so PhotoViewer picks them up; the rules
+ * here only size and frame them.
+ */
+
+/* ---------- Header band ---------- */
+
+/* The nav overlays the top of the page (site.css), so the first band is always night
+   and pads itself clear of the bar, as the home hero does. */
+.sv-ev-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night-900);
+  padding: calc(var(--nav-height) + var(--space-8)) 0 var(--space-8);
+  font-family: var(--font-body);
+}
+/* A court-light glow off the top-right corner: the page opens on type alone, and flat
+   black read as a missing image. */
+.sv-ev-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto auto;
+  z-index: -1;
+  width: 720px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 188, 79, .2), rgba(242, 188, 79, 0));
+}
+.sv-ev-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  font: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--on-night-muted);
+  text-decoration: none;
+}
+.sv-ev-back svg { rotate: 180deg; }
+.sv-ev-back:hover { color: var(--gold-400); }
+.sv-ev-back:focus-visible,
+.sv-ev-jump a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+.sv-ev-title {
+  margin: var(--space-3) 0 0;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1.07;
+  font-weight: 800;
+  letter-spacing: var(--tracking-display-xl);
+  text-transform: uppercase;
+  color: var(--on-night);
+}
+.sv-ev-title em { font-style: normal; color: var(--gold-400); }
+.sv-ev-lede { margin: var(--space-5) 0 0; max-width: 56ch; font: var(--text-body-lg); color: var(--on-night-muted); }
+
+.sv-ev-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-ev-facts li { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--text-label); color: var(--on-night); }
+.sv-ev-facts .sv-ico { color: var(--gold-400); }
+
+/* Section jumps. Pills rather than nav links: they move down this page, not off it. */
+.sv-ev-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+.sv-ev-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 16px;
+  border: 1px solid var(--night-600);
+  border-radius: var(--radius-pill);
+  font: var(--text-nav);
+  color: var(--on-night);
+  text-decoration: none;
+  transition: border-color .15s ease, color .15s ease;
+}
+.sv-ev-jump a:hover { border-color: var(--gold-400); color: var(--gold-400); }
+.sv-ev-jump span { color: var(--gold-400); font-variant-numeric: tabular-nums; }
+
+/* ---------- Sections ---------- */
+
+.sv-ev-section { background: var(--paper); padding-block: var(--space-8); font-family: var(--font-body); }
+.sv-ev-section-alt { background: var(--cream-50); }
+.sv-ev-section .sv-heading { margin-bottom: var(--space-6); }
+
+/* Featured tiles: a few large frames instead of the masonry grid. */
+.sv-ev-feature { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.sv-ev-feature .sv-gl-item { height: 100%; border-radius: var(--radius-lg); }
+.sv-ev-feature img { height: 100%; object-fit: cover; }
+
+/* Team: the whole-group photo across the top, the smaller groups paired beneath it. */
+.sv-ev-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sv-ev-team li:first-child { grid-column: 1 / -1; }
+/* 16:9 from a 4:3 frame. Everyone stands in the lower two thirds under an empty wall,
+   so the crop is taken from the top. */
+.sv-ev-team li:first-child img { aspect-ratio: 16 / 9; object-position: 50% 72%; }
+
+/* Winners: one row at one height. The page sets --sv-ev-podium to each photo's aspect
+   ratio in fr, the widths at which mixed portrait and landscape frames come out equally
+   tall, so none is cropped. */
+.sv-ev-winners-grid { grid-template-columns: var(--sv-ev-podium, 1fr); }
+/* The podium: back on night, with the frames ringed in gold. */
+.sv-ev-winners { background: var(--night-900); }
+.sv-ev-winners .sv-gl-item { box-shadow: 0 0 0 3px var(--gold-400), var(--shadow-gold); }
+.sv-ev-winners .sv-disc { background: var(--gold-400); color: var(--night-900); }
+.sv-ev-winners-head { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-6); }
+.sv-ev-winners-head .sv-heading { margin-bottom: 0; }
+
+/* ---------- Event list ---------- */
+
+.sv-ev-list { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.sv-ev-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow .2s, translate .2s;
+}
+.sv-ev-card:hover { box-shadow: 0 10px 28px rgba(20, 20, 20, .12); translate: 0 -2px; }
+.sv-ev-card:focus-visible { outline: 2px solid var(--gold-700); outline-offset: 3px; }
+.sv-ev-card img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 70%; }
+.sv-ev-card-body { display: grid; align-content: center; gap: var(--space-3); padding: var(--space-7); }
+.sv-ev-card-body .sv-eyebrow { margin: 0; }
+.sv-ev-card-title { margin: 0; font: var(--text-heading-lg); color: var(--ink); }
+.sv-ev-card-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
+.sv-ev-card-meta li { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--text-body-sm); color: var(--ink-muted); }
+.sv-ev-card-meta .sv-ico { color: var(--gold-600); }
+.sv-ev-card-desc { margin: 0; font: var(--text-body); color: var(--ink-muted); }
+.sv-ev-card-more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font: var(--text-label); color: var(--gold-700); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .sv-ev-hero { padding: calc(var(--nav-height) + var(--space-6)) 0 var(--space-7); }
+  .sv-ev-card { grid-template-columns: 1fr; }
+  .sv-ev-card-body { padding: var(--space-5); }
+}
+
+@media (max-width: 720px) {
+  .sv-ev-section { padding-block: var(--space-7); }
+  .sv-ev-feature { gap: var(--space-3); }
+  /* Stacked, each frame at its own shape: side by side the portrait would be a sliver. */
+  .sv-ev-winners-grid { grid-template-columns: 1fr; }
+  .sv-ev-team li:first-child img { aspect-ratio: 4 / 3; }
+  .sv-ev-card-title { font: var(--text-heading-md); font-size: 24px; line-height: 32px; }
+}
+
+@media (max-width: 480px) {
+  .sv-ev-team { grid-template-columns: 1fr; }
+  .sv-ev-facts { display: grid; gap: var(--space-3); }
+}

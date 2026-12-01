@@ -19,13 +19,20 @@
  * src/data/gallery.json. Which folder is which album lives in FOLDERS below; titles and
  * copy are in src/data/tournament.ts.
  *
+ * Files are named for what they show, not by the camera: <NAME>-<album>-<nn>, for
+ * example starrise-cup-2026-badminton-tournament-winners-03.jpg. Image search reads the
+ * file name, and it is also the name people get when they save a photo. Numbers follow
+ * capture order on first import and then stay put: gallery.json records which source
+ * frame each name belongs to, so a re-import never renumbers (and so never breaks a
+ * shared link). A frame added later takes the next free number.
+ *
  * Photos are ordered by capture time. The camera's file counter wrapped during the day
  * (IMG_9999 → IMG_0001), so file names do not sort chronologically.
  *
  * Re-running is safe: frames already converted are skipped, and files whose source has
  * gone from the folder, or is listed in SKIP, are removed.
  */
-import { readdir, mkdir, rm, stat, writeFile } from 'node:fs/promises';
+import { readdir, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,6 +81,9 @@ const SKIP = {
     'IMG_9812', // kept 9813
   ],
 };
+
+/** File-name stem shared by every photo; the album slug and a number follow it. */
+const NAME = 'starrise-cup-2026-badminton-tournament';
 
 const THUMB_WIDTH = 640;
 const LARGE_EDGE = 2048;
@@ -124,6 +134,14 @@ function captureTime(exif) {
 const isNewer = async (out, srcFile) =>
   existsSync(out) && (await stat(out)).mtimeMs >= (await stat(srcFile)).mtimeMs;
 
+/** "<album>/<source frame>" → published name, from the last import. */
+const named = new Map();
+if (existsSync(manifestPath)) {
+  for (const album of JSON.parse(await readFile(manifestPath, 'utf8')).albums) {
+    for (const p of album.photos) if (p.source) named.set(`${album.slug}/${p.source}`, p.id);
+  }
+}
+
 const albums = [];
 
 for (const [folder, slug] of Object.entries(FOLDERS)) {
@@ -139,13 +157,24 @@ for (const [folder, slug] of Object.entries(FOLDERS)) {
   const files = (await readdir(dir)).filter((f) => /\.je?pg$/i.test(f) && !skip.has(path.parse(f).name));
   const photos = [];
 
+  // Read every frame first: names are numbered in capture order, which takes the EXIF.
+  const frames = [];
   for (const file of files) {
     const input = path.join(dir, file);
-    const id = path.parse(file).name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const meta = await sharp(input).metadata();
+    const source = path.parse(file).name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    frames.push({ input, meta, source, taken: captureTime(meta.exif) || file });
+  }
+  frames.sort((a, b) => a.taken.localeCompare(b.taken) || a.source.localeCompare(b.source));
+
+  const stem = `${NAME}-${slug}-`;
+  let last = Math.max(0, ...frames.map((f) => Number(named.get(`${slug}/${f.source}`)?.slice(stem.length)) || 0));
+
+  for (const { input, meta, source } of frames) {
+    const id = named.get(`${slug}/${source}`) ?? stem + String(++last).padStart(2, '0');
     const large = path.join(outDir, `${id}.jpg`);
     const thumb = path.join(outDir, `${id}-thumb.webp`);
 
-    const meta = await sharp(input).metadata();
     // Orientations 5–8 are rotated a quarter turn, so the stored width is the height.
     const turned = (meta.orientation ?? 1) >= 5;
     const w0 = turned ? meta.height : meta.width;
@@ -165,11 +194,9 @@ for (const [folder, slug] of Object.entries(FOLDERS)) {
       await sharp(input).rotate().resize({ width: THUMB_WIDTH }).webp({ quality: 72 }).toFile(thumb);
     }
 
-    photos.push({ id, width, height, taken: captureTime(meta.exif) || file });
+    photos.push({ id, source, width, height });
     process.stdout.write('.');
   }
-
-  photos.sort((a, b) => a.taken.localeCompare(b.taken) || a.id.localeCompare(b.id));
 
   // Drop outputs whose source frame was removed from the export.
   const keep = new Set(photos.flatMap((p) => [`${p.id}.jpg`, `${p.id}-thumb.webp`]).concat('og.jpg'));
@@ -182,7 +209,7 @@ for (const [folder, slug] of Object.entries(FOLDERS)) {
       .toFile(path.join(outDir, 'og.jpg'));
   }
 
-  albums.push({ slug, photos: photos.map(({ taken, ...p }) => p) });
+  albums.push({ slug, photos });
   console.log(` ${slug}: ${photos.length}`);
 }
 

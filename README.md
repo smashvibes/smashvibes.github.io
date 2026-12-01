@@ -128,6 +128,8 @@ no JavaScript at all.
 | Route | What it is |
 | --- | --- |
 | `/` | The Smash Vibes homepage. |
+| `/events/` | Company and private events Smash Vibes has hosted, newest first. Linked from the main nav as "Events". |
+| `/events/<slug>/` | One page per event: the team, fun & games, the winners. |
 | `/tournament/` | StarRise Cup — the event page, linked from the main nav as "Tournaments". |
 | `/tournament/draws/` | Draws: one tab per category, each with a round-robin fixture list and a knockout bracket. |
 | `/tournament/live/` | **Hidden for now.** Live scoreboard: per category, matches in progress, up next and latest results. The page is `src/pages/tournament/_live.astro`; rename it to `live.astro` and restore the "Live" links in `src/data/tournament.ts` to publish it. |
@@ -137,6 +139,32 @@ it keeps its own wordmark and navigation but is built entirely from the Smash Vi
 design system: the same `Button`, `NavBar`, `SectionHeading` and `Icon` components, the
 same tokens, and the same dark/light ground alternation. Its own classes are `sv-tr-`
 prefixed.
+
+### Events
+
+Event pages are data-driven: copy and the section-to-photo mapping live in
+`src/data/events.ts`, the page template is `src/pages/events/[event].astro`.
+
+To add an event:
+
+```sh
+npm run event:import -- <slug> "<photo folder>" --name <file-name stem> \
+  --team IMG_1051,IMG_1057 --winners IMG_1292
+```
+
+That converts the folder (HEIC included, via macOS `sips`) into
+`public/events/<slug>/` — a 2048 px JPEG, a 1280 px and a 640 px WebP per photo, plus
+`og.jpg` from the cover — and writes `src/data/events/<slug>.json`. Originals are never
+committed. `--team` and `--winners` list source file names; every other photo lands in
+fun & games. Then import the JSON in `src/data/events.ts` and add an entry with the copy.
+
+Photo files are named for search, not by the camera:
+`sggc-corporate-badminton-event-team-01.jpg`,
+`starrise-cup-2026-badminton-tournament-winners-03.jpg`. Both import scripts record
+which source frame got which name in their JSON, so re-importing never renumbers.
+
+The full-screen viewer is `PhotoViewer.astro`, shared with the tournament gallery. It
+upgrades every `.sv-gl-item` link on the page, so one viewer walks all three sections.
 
 ### Theming
 

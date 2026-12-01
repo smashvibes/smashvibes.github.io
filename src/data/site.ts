@@ -62,10 +62,16 @@ export const site = {
  *   Singapore Badminton Hall · $10 badminton Singapore · weekly badminton Singapore
  */
 
-/** `Tournaments` leaves the page — it is the only cross-page link in the nav. */
-export const nav: { label: string; href: string; active?: boolean }[] = [
-  { label: 'Home', href: '#top', active: true },
-  { label: 'Our Games', href: '#games' },
+/**
+ * Root-relative rather than bare anchors: the same nav renders on the home page and on
+ * /events/, and "#games" from an event page would go nowhere. On the home page itself a
+ * "/#games" link is still a same-document jump, not a reload. Each page marks its own
+ * entry as current.
+ */
+export const nav: { label: string; href: string }[] = [
+  { label: 'Home', href: '/#top' },
+  { label: 'Our Games', href: '/#games' },
+  { label: 'Events', href: '/events/' },
   { label: 'Tournaments', href: '/tournament/' },
 ];
 
@@ -74,12 +80,13 @@ export const nav: { label: string; href: string; active?: boolean }[] = [
  * still reachable from here rather than only by scrolling.
  */
 export const footerNav: { label: string; href: string }[] = [
-  { label: 'Home', href: '#top' },
-  { label: 'Our Games', href: '#games' },
-  { label: 'Venue', href: '#about' },
-  { label: 'Why Smash Vibes', href: '#why' },
-  { label: 'Community', href: '#community' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', href: '/#top' },
+  { label: 'Our Games', href: '/#games' },
+  { label: 'Venue', href: '/#about' },
+  { label: 'Why Smash Vibes', href: '/#why' },
+  { label: 'Community', href: '/#community' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Events', href: '/events/' },
   { label: 'Tournaments', href: '/tournament/' },
 ];
 

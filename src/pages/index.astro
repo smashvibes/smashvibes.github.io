@@ -99,7 +99,7 @@ const jsonLd = {
     <NavBar
       logoSrc="/smash-vibes-logo.png"
       homeHref="#top"
-      links={nav}
+      links={nav.map((l) => ({ ...l, active: l.label === 'Home' }))}
       cta={{ label: 'Join a Game', href: JOIN_URL, icon: 'whatsapp' }}
     />
   </header>

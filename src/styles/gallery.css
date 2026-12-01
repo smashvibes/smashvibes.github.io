@@ -1,0 +1,110 @@
+/* Photo grid and full-screen viewer, shared by the tournament albums and the event pages.
+ *
+ * Imported by PhotoViewer.astro rather than by a page, so the rules travel with the
+ * viewer. Nothing here is brand-specific: it reads the same tokens on the dark-and-gold
+ * main site and on the light StarRise Cup pages.
+ */
+
+/* Masonry by columns; each tile keeps its own aspect ratio. */
+.sv-gl-grid { columns: 4 220px; column-gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.sv-gl-grid li { break-inside: avoid; margin-bottom: var(--space-3); }
+.sv-gl-item { display: block; overflow: hidden; border-radius: var(--radius-md); background: var(--cream-50); }
+.sv-gl-item img { display: block; width: 100%; height: auto; transition: scale .3s; }
+.sv-gl-item:hover img { scale: 1.03; }
+.sv-gl-item:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+
+/* --- Viewer --- */
+
+html:has(.sv-lb[open]) { overflow: hidden; }
+.sv-lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 9, 14, .96);
+  color: #fff;
+  font-family: var(--font-body);
+  touch-action: pan-y pinch-zoom;
+}
+.sv-lb[open] { display: grid; grid-template-rows: auto 1fr; }
+.sv-lb::backdrop { background: rgba(8, 9, 14, .96); }
+.sv-lb-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.sv-lb-count { flex: 1; font: var(--text-body-sm); color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; }
+.sv-lb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #fff;
+  font: var(--text-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sv-lb-btn:hover { border-color: var(--gold-400); color: var(--gold-300); }
+.sv-lb-close { width: 40px; padding: 0; justify-content: center; }
+.sv-lb-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--space-8) var(--space-5);
+}
+.sv-lb-img {
+  max-width: 100%;
+  /* Explicit rather than 100%: a percentage max-height inside an auto-sized grid track
+     is not reliably resolved, and the photo spills under the bar. Bar is 64px. */
+  max-height: calc(100dvh - 64px - var(--lb-stage-pad, var(--space-5)));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  user-select: none;
+  transition: opacity .2s;
+}
+.sv-lb-img.is-loading { opacity: .6; }
+.sv-lb-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  cursor: pointer;
+}
+.sv-lb-nav:hover { background: var(--gold-500); color: var(--ink); }
+.sv-lb-prev { left: var(--space-3); }
+.sv-lb-prev svg { rotate: 180deg; }
+.sv-lb-next { right: var(--space-3); }
+.sv-lb :focus-visible { outline: 2px solid var(--gold-400); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .sv-gl-grid { columns: 2; column-gap: var(--space-2); }
+  .sv-gl-grid li { margin-bottom: var(--space-2); }
+  /* On a phone the photo takes the full width; swipe replaces the side arrows. */
+  .sv-lb-stage { padding: 0 0 80px; --lb-stage-pad: 80px; }
+  .sv-lb-nav { top: auto; bottom: var(--space-4); translate: none; background: rgba(0, 0, 0, .45); }
+}
+
+@media (max-width: 520px) {
+  .sv-lb-download span { display: none; }
+}

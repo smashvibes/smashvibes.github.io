@@ -1,0 +1,178 @@
+---
+/**
+ * One event, one page: header band, then the team, the fun and games, and the winners.
+ *
+ * Every photo is a `.sv-gl-item` link to its full-size JPEG, so the single PhotoViewer at
+ * the foot of the page walks all three sections as one album, in page order.
+ */
+import '../../styles/events.css';
+import Base from '../../layouts/Base.astro';
+import NavBar from '../../components/NavBar.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PhotoViewer from '../../components/PhotoViewer.astro';
+import Icon from '../../components/Icon.astro';
+import { closing, JOIN_URL, nav, site } from '../../data/site';
+import {
+  eventMediumSrc, eventOgImage, eventPhotoSrc, events, EVENTS_HREF, eventsCta, eventsPage,
+  eventThumbSrc, type EventEntry, type EventPhoto,
+} from '../../data/events';
+
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { event: event.slug }, props: { event } }));
+}
+
+interface Props {
+  event: EventEntry;
+}
+
+const { event } = Astro.props;
+const { team, games, winners } = event;
+const title = `${event.title}, ${event.dateLabel} | ${site.name} Events`;
+
+const sections = [
+  { id: 'team', ...team },
+  { id: 'games', ...games },
+  { id: 'winners', ...winners },
+];
+
+/**
+ * Winners sit side by side at one height, widest frame (the group shot) first. A column
+ * as wide as its photo's aspect ratio gives every frame the same height uncropped,
+ * whatever mix of portrait and landscape the event produced.
+ */
+const ratio = (p: EventPhoto) => p.width / p.height;
+const podium = winners.photos.toSorted((a, b) => ratio(b) - ratio(a));
+const podiumColumns = podium.map((p) => `${ratio(p).toFixed(3)}fr`).join(' ');
+
+/** Thumbnails are 640 wide, the featured size 1280; heights are reserved from the full frame. */
+const scaled = (p: EventPhoto, width: number) => Math.round((width * p.height) / p.width);
+const alt = (section: string, i: number, total: number) =>
+  `${event.title}, ${section}: photo ${i + 1} of ${total}`;
+---
+<Base
+  title={title}
+  description={event.summary}
+  image={{ src: eventOgImage(event.slug), alt: `${event.title}, ${event.dateLabel}` }}
+>
+  <header class="sv-header">
+    <NavBar
+      logoSrc="/smash-vibes-logo.png"
+      links={nav.map((l) => ({ ...l, active: l.label === 'Events' }))}
+      cta={{ label: 'Join a Game', href: JOIN_URL, icon: 'whatsapp' }}
+    />
+  </header>
+
+  <main id="main">
+    <section class="sv-ev-hero sv-root sv-night">
+      <div class="sv-container">
+        <a class="sv-ev-back" href={EVENTS_HREF}>
+          <Icon name="arrow-right" size={18} />
+          All {eventsPage.eyebrow.toLowerCase()}
+        </a>
+        <p class="sv-eyebrow">Company badminton day</p>
+        <h1 class="sv-ev-title"><em>{event.host}</em> {event.title.replace(event.host, '').trim()}</h1>
+        <p class="sv-ev-lede">{event.lede}</p>
+
+        <ul class="sv-ev-facts">
+          <li><Icon name="calendar" size={20} /><time datetime={event.date}>{event.dateLabel}</time></li>
+          <li><Icon name="pin" size={20} />{event.venue}</li>
+          <li><Icon name="shuttlecock" size={20} />{event.photos.length} photos</li>
+        </ul>
+
+        <ul class="sv-ev-jump" aria-label="On this page">
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.title} <span>{s.photos.length}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sv-ev-section sv-root" id="team">
+      <div class="sv-container">
+        <SectionHeading eyebrow={event.host} title={team.title}>{team.body}</SectionHeading>
+        <ul class="sv-ev-feature sv-ev-team">
+          {team.photos.map((p, i) => (
+            <li>
+              <a class="sv-gl-item" id={p.id} href={eventPhotoSrc(event.slug, p.id)} data-width={p.width} data-height={p.height}>
+                <img
+                  src={eventMediumSrc(event.slug, p.id)}
+                  srcset={`${eventThumbSrc(event.slug, p.id)} 640w, ${eventMediumSrc(event.slug, p.id)} 1280w`}
+                  sizes={i === 0 ? '(max-width: 1200px) 100vw, 1104px' : '(max-width: 480px) 100vw, (max-width: 1200px) 50vw, 544px'}
+                  alt={alt(team.title, i, team.photos.length)}
+                  width="1280"
+                  height={scaled(p, 1280)}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sv-ev-section sv-ev-section-alt sv-root" id="games">
+      <div class="sv-container">
+        <SectionHeading eyebrow="On court" title={games.title}>{games.body}</SectionHeading>
+        <ul class="sv-gl-grid">
+          {games.photos.map((p, i) => (
+            <li>
+              <a class="sv-gl-item" id={p.id} href={eventPhotoSrc(event.slug, p.id)} data-width={p.width} data-height={p.height}>
+                <img
+                  src={eventThumbSrc(event.slug, p.id)}
+                  alt={alt(games.title, i, games.photos.length)}
+                  width="640"
+                  height={scaled(p, 640)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sv-ev-section sv-ev-winners sv-root sv-night" id="winners">
+      <div class="sv-container">
+        <div class="sv-ev-winners-head">
+          <span class="sv-disc"><Icon name="trophy" size={28} /></span>
+          <SectionHeading eyebrow="Champions" title={winners.title}>{winners.body}</SectionHeading>
+        </div>
+        <ul class="sv-ev-feature sv-ev-winners-grid" style={`--sv-ev-podium: ${podiumColumns}`}>
+          {podium.map((p, i) => (
+            <li>
+              <a class="sv-gl-item" id={p.id} href={eventPhotoSrc(event.slug, p.id)} data-width={p.width} data-height={p.height}>
+                <img
+                  src={eventMediumSrc(event.slug, p.id)}
+                  srcset={`${eventThumbSrc(event.slug, p.id)} 640w, ${eventMediumSrc(event.slug, p.id)} 1280w`}
+                  sizes="(max-width: 720px) 100vw, (max-width: 1200px) 60vw, 700px"
+                  alt={alt(winners.title, i, winners.photos.length)}
+                  width="1280"
+                  height={scaled(p, 1280)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <CtaBanner
+      eyebrow={eventsCta.eyebrow}
+      title={eventsCta.title}
+      lede={eventsCta.lede}
+      image={closing.image}
+      primary={{ label: eventsCta.label, href: eventsCta.href, icon: 'whatsapp' }}
+    />
+  </main>
+
+  <PhotoViewer label={`${event.title} photo viewer`} />
+
+  <SiteFooter />
+</Base>

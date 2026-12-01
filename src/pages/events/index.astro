@@ -1,0 +1,83 @@
+---
+import '../../styles/events.css';
+import Base from '../../layouts/Base.astro';
+import NavBar from '../../components/NavBar.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Icon from '../../components/Icon.astro';
+import { closing, JOIN_URL, nav, site } from '../../data/site';
+import {
+  eventHref, eventMediumSrc, eventOgImage, events, eventsCta, eventsPage, eventThumbSrc,
+} from '../../data/events';
+
+const title = `Badminton Events in Singapore | ${site.name}`;
+const [latest] = events;
+---
+<Base
+  title={title}
+  description={eventsPage.lede}
+  image={latest && { src: eventOgImage(latest.slug), alt: `${latest.title}, ${latest.dateLabel}` }}
+>
+  <header class="sv-header">
+    <NavBar
+      logoSrc="/smash-vibes-logo.png"
+      links={nav.map((l) => ({ ...l, active: l.label === 'Events' }))}
+      cta={{ label: 'Join a Game', href: JOIN_URL, icon: 'whatsapp' }}
+    />
+  </header>
+
+  <main id="main">
+    <section class="sv-ev-hero sv-root sv-night">
+      <div class="sv-container">
+        <p class="sv-eyebrow">{eventsPage.eyebrow}</p>
+        <h1 class="sv-ev-title">{eventsPage.title}</h1>
+        <p class="sv-ev-lede">{eventsPage.lede}</p>
+      </div>
+    </section>
+
+    <section class="sv-ev-section sv-ev-section-alt sv-root">
+      <div class="sv-container">
+        <ul class="sv-ev-list">
+          {events.map((event, i) => (
+            <li>
+              <a class="sv-ev-card" href={eventHref(event.slug)}>
+                <img
+                  src={eventMediumSrc(event.slug, event.cover.id)}
+                  srcset={`${eventThumbSrc(event.slug, event.cover.id)} 640w, ${eventMediumSrc(event.slug, event.cover.id)} 1280w`}
+                  sizes="(max-width: 860px) 100vw, 620px"
+                  alt=""
+                  width="1280"
+                  height={Math.round((1280 * event.cover.height) / event.cover.width)}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <span class="sv-ev-card-body">
+                  <span class="sv-eyebrow">{event.host}</span>
+                  <h2 class="sv-ev-card-title">{event.title}</h2>
+                  <ul class="sv-ev-card-meta">
+                    <li><Icon name="calendar" size={18} /><time datetime={event.date}>{event.dateLabel}</time></li>
+                    <li><Icon name="pin" size={18} />{event.venue}</li>
+                  </ul>
+                  <p class="sv-ev-card-desc">{event.summary}</p>
+                  <span class="sv-ev-card-more">
+                    {eventsPage.viewLabel} <Icon name="arrow-right" size={18} />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <CtaBanner
+      eyebrow={eventsCta.eyebrow}
+      title={eventsCta.title}
+      lede={eventsCta.lede}
+      image={closing.image}
+      primary={{ label: eventsCta.label, href: eventsCta.href, icon: 'whatsapp' }}
+    />
+  </main>
+
+  <SiteFooter />
+</Base>

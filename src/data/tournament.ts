@@ -274,16 +274,16 @@ export const closing = {
  *
  *   ffmpeg -i "StarRise CUP.mp4" -vf "scale=720:-2,format=yuv420p" -c:v libx264 \
  *     -profile:v high -preset slow -crf 27 -c:a aac -b:a 128k -movflags +faststart \
- *     public/tournament/starrise-cup-highlights.mp4
+ *     public/tournament/starrise-cup-2026-badminton-tournament-highlights.mp4
  *   ffmpeg -ss 25 -i "StarRise CUP.mp4" -frames:v 1 -vf scale=720:-2 -q:v 4 \
- *     public/tournament/starrise-cup-highlights.jpg
+ *     public/tournament/starrise-cup-2026-badminton-tournament-highlights.jpg
  */
 export const highlights = {
   eyebrow: 'Highlights',
   title: 'Relive StarRise Cup 2026',
   body: 'Thank you to every player, coach, guest and sponsor who made 14 November one to remember. Catch the best moments in the highlight reel, then find yourself in the gallery.',
-  video: '/tournament/starrise-cup-highlights.mp4',
-  poster: '/tournament/starrise-cup-highlights.jpg',
+  video: '/tournament/starrise-cup-2026-badminton-tournament-highlights.mp4',
+  poster: '/tournament/starrise-cup-2026-badminton-tournament-highlights.jpg',
   width: 720,
   height: 1280,
   videoLabel: 'StarRise Cup 2026 highlight reel',

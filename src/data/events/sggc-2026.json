@@ -1,0 +1,320 @@
+{
+  "name": "sggc-corporate-badminton-event",
+  "photos": [
+    {
+      "id": "sggc-corporate-badminton-event-games-01",
+      "section": "games",
+      "source": "img-1023",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-02",
+      "section": "games",
+      "source": "img-1028",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-team-01",
+      "section": "team",
+      "source": "img-1051",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-team-02",
+      "section": "team",
+      "source": "img-1057",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-team-03",
+      "section": "team",
+      "source": "img-1070",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-03",
+      "section": "games",
+      "source": "img-1078",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-04",
+      "section": "games",
+      "source": "img-1083",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-05",
+      "section": "games",
+      "source": "img-1089",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-06",
+      "section": "games",
+      "source": "img-1090",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-07",
+      "section": "games",
+      "source": "img-1093",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-08",
+      "section": "games",
+      "source": "img-1094",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-09",
+      "section": "games",
+      "source": "img-1100",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-10",
+      "section": "games",
+      "source": "img-1105",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-11",
+      "section": "games",
+      "source": "img-1108",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-12",
+      "section": "games",
+      "source": "img-1111",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-13",
+      "section": "games",
+      "source": "img-1115",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-14",
+      "section": "games",
+      "source": "img-1121",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-15",
+      "section": "games",
+      "source": "img-1123",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-16",
+      "section": "games",
+      "source": "img-1128",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-17",
+      "section": "games",
+      "source": "img-1132",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-18",
+      "section": "games",
+      "source": "img-1136",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-19",
+      "section": "games",
+      "source": "img-1143",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-20",
+      "section": "games",
+      "source": "img-1145",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-21",
+      "section": "games",
+      "source": "img-1148",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-22",
+      "section": "games",
+      "source": "img-1149",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-23",
+      "section": "games",
+      "source": "img-1150",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-24",
+      "section": "games",
+      "source": "img-1151",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-25",
+      "section": "games",
+      "source": "img-1154",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-26",
+      "section": "games",
+      "source": "img-1157",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-27",
+      "section": "games",
+      "source": "img-1159",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-28",
+      "section": "games",
+      "source": "img-1163",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-29",
+      "section": "games",
+      "source": "img-1172",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-30",
+      "section": "games",
+      "source": "img-1211",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-31",
+      "section": "games",
+      "source": "img-1221",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-32",
+      "section": "games",
+      "source": "img-1224",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-33",
+      "section": "games",
+      "source": "img-1234",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-34",
+      "section": "games",
+      "source": "img-1247",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-35",
+      "section": "games",
+      "source": "img-1251",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-36",
+      "section": "games",
+      "source": "img-1259",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-37",
+      "section": "games",
+      "source": "img-1262",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-38",
+      "section": "games",
+      "source": "img-1265",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-39",
+      "section": "games",
+      "source": "img-1278",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "sggc-corporate-badminton-event-games-40",
+      "section": "games",
+      "source": "img-1282",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-winners-01",
+      "section": "winners",
+      "source": "img-1288",
+      "width": 1536,
+      "height": 2048
+    },
+    {
+      "id": "sggc-corporate-badminton-event-winners-02",
+      "section": "winners",
+      "source": "img-1292",
+      "width": 2048,
+      "height": 1536
+    }
+  ]
+}
